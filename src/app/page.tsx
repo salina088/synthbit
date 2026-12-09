@@ -1,64 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 import OurExpertise from "../home/OurExpertise";
-
-const services = [
-  {
-    number: "01",
-    title: "Data Analytics & Business Intelligence",
-    description:
-      "We help executives make data-backed operational decisions through clean data aggregation and real-time visualization.",
-    tags: "DATA • ANALYTICS • BI",
-  },
-  {
-    number: "02",
-    title: "IT Consulting & Maintenance Support",
-    description:
-      "We act as your extended engineering team, ensuring that enterprise systems stay secure, updated, and fault-tolerant.",
-    tags: "IT • CONSULTING • SUPPORT",
-  },
-  {
-    number: "03",
-    title: "Graphic Design & Branding Solutions",
-    description:
-      "We create coherent, memorable visual identities that align with your business values and appeal to your target market.",
-    tags: "DESIGN • BRANDING",
-  },
-  {
-    number: "04",
-    title: "Cloud Computing & DevOps Solutions",
-    description:
-      "We help businesses eliminate server downtime, accelerate feature deployment, and cut cloud hosting overheads.",
-    tags: "CLOUD • DEVOPS",
-  },
-];
-
+import TestimonialItem from "../components/TestimonialItem";
+import TypewriterWord from "../components/TypeWriterWord"
 const partners = [
   "BHATTRAI FURNITURE",
   "GRACE CONSULTANCY",
   "SIYA STEELS",
   "OMKARA TRAVELS",
   "LIVO FURNITURE",
-];
-
-const testimonials = [
-  {
-    name: "Sujata Bhandari",
-    role: "Marketing Manager",
-    quote:
-      "We are very satisfied with the quality of work delivered by SynthBit. Their team combines good design, strong technical knowledge, and professional customer service.",
-  },
-  {
-    name: "Anita Poudel",
-    role: "Business Consultant",
-    quote:
-      "Our experience with SynthBit has been very positive. From planning to development and deployment, everything was handled professionally.",
-  },
-  {
-    name: "Roshan Adhikari",
-    role: "Entrepreneur",
-    quote:
-      "The best thing about SynthBit is their ability to understand the actual business problem before suggesting a solution.",
-  },
 ];
 
 export default function HomePage() {
@@ -151,79 +101,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* STATS BAR */}
-      <section className="border-y border-white/10 bg-[#090d16] px-6 py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 text-center md:grid-cols-4">
-          {[
-            ["150+", "Projects Delivered"],
-            ["50+", "Expert Engineers"],
-            ["99.9%", "Client Satisfaction"],
-            ["24/7", "Technical Support"],
-          ].map(([number, label]) => (
-            <div key={label}>
-              <h3 className="text-3xl font-extrabold text-emerald-400 md:text-4xl">
-                {number}
-              </h3>
-              <p className="mt-2 text-sm text-gray-400">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* OUR EXPERTISE COMPONENT */}
       <OurExpertise />
-
-      {/* SERVICES */}
-      <section className="bg-[#080c15] px-6 py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[0.3em] text-emerald-400">
-            WHAT WE DO
-          </p>
-          <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="text-4xl font-black sm:text-5xl">
-              OUR{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent">
-                EXPERTISE.
-              </span>
-            </h2>
-            <p className="max-w-md leading-7 text-gray-400">
-              Precision engineering for complex technical challenges.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-2">
-            {services.map((service) => (
-              <article
-                key={service.number}
-                className="group rounded-2xl border border-white/10 bg-[#0d1320] p-8 transition duration-300 hover:-translate-y-1 hover:border-emerald-400/50"
-              >
-                <div className="flex justify-between">
-                  <span className="text-sm font-semibold text-emerald-400">
-                    / {service.number}
-                  </span>
-                  <span className="text-2xl text-gray-500 transition group-hover:text-emerald-400">
-                    ↗
-                  </span>
-                </div>
-                <h3 className="mt-10 text-2xl font-bold">{service.title}</h3>
-                <p className="mt-4 leading-7 text-gray-400">
-                  {service.description}
-                </p>
-                <p className="mt-8 text-xs font-semibold tracking-widest text-emerald-400">
-                  {service.tags}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <Link
-            href="/services"
-            className="mt-10 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300"
-          >
-            Explore all services →
-          </Link>
-        </div>
-      </section>
 
       {/* PARTNERS */}
       <section className="px-6 py-24">
@@ -247,125 +126,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="bg-[#080c15] px-6 py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[0.3em] text-emerald-400">
-            CLIENT TESTIMONIALS
-          </p>
-          <h2 className="mt-4 text-4xl font-black sm:text-5xl">
-            Trusted by{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent">
-              clients.
-            </span>
-          </h2>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <article
-                key={item.name}
-                className="rounded-2xl border border-white/10 bg-[#0d1320] p-8"
-              >
-                <div className="text-3xl font-bold text-emerald-400">“</div>
-                <p className="mt-4 leading-8 text-gray-300">{item.quote}</p>
-                <div className="mt-8 border-t border-white/10 pt-5">
-                  <h3 className="font-bold">{item.name}</h3>
-                  <p className="mt-1 text-sm text-gray-500">{item.role}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* TESTIMONIALS COMPONENT */}
+      <TestimonialItem />
 
       {/* ERP */}
       <section className="px-6 py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-[#0e2629] to-[#090d16] p-8 md:grid-cols-2 md:p-16">
-          <div>
-            <p className="text-xs font-bold tracking-[0.3em] text-emerald-400">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 rounded-3xl border border-white/10 bg-[#080d18] p-8 md:grid-cols-12 md:p-16">
+          <div className="md:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-400">
               ENTERPRISE
             </p>
-            <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
-              ERP SOLUTIONS
+            <h2 className="mt-4 text-4xl font-black uppercase leading-[1.08] tracking-tight sm:text-5xl">
+              <span className="text-emerald-400">ERP SOLUTIONS</span>
               <br />
               REDEFINED.
             </h2>
-            <p className="mt-6 leading-8 text-gray-300">
+            <p className="mt-6 max-w-md text-sm leading-7 text-gray-300 sm:text-base">
               Our flagship ERP system is designed for the modern era.
               Real-time data, AI-driven insights, and seamless
               multi-platform integration.
             </p>
             <Link
               href="/contact"
-              className="mt-9 inline-block rounded-full bg-emerald-500 px-7 py-4 text-sm font-bold text-black transition hover:bg-emerald-400"
+              className="mt-8 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
             >
-              Request Live Demo ↗
+              Request Live Demo
             </Link>
           </div>
-          <div className="flex min-h-72 items-center justify-center rounded-2xl border border-emerald-400/20 bg-[#060911] p-8">
-            <div className="w-full rounded-xl border border-white/10 bg-[#0d1320] p-6">
-              <p className="text-sm text-gray-400">Enterprise Dashboard</p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                {["Analytics", "Operations", "Reports", "Performance"].map(
-                  (item, index) => (
-                    <div key={item} className="rounded-lg bg-[#131c2e] p-5">
-                      <div className="h-2 w-12 rounded bg-emerald-400/80" />
-                      <p className="mt-4 text-sm text-gray-300">{item}</p>
-                      <p className="mt-2 text-xl font-bold">
-                        {["98%", "24/7", "1.2K", "99%"][index]}
-                      </p>
-                    </div>
-                  )
-                )}
-              </div>
+
+          {/* Image Slot (add your image src in public/images/...) */}
+          <div className="md:col-span-7">
+            <div className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#12161f] sm:min-h-[360px]">
+              <Image
+                src="/images/erp.jpg"
+                alt="Enterprise ERP dashboard analytics"
+                fill
+                sizes="(max-width: 768px) 100vw, 58vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* TEAM */}
-      <section className="bg-[#080c15] px-6 py-28">
-        <div className="mx-auto max-w-7xl text-center">
-          <p className="text-xs font-bold tracking-[0.3em] text-emerald-400">
-            OUR PEOPLE
-          </p>
-          <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
-            The people behind SynthBit
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl leading-7 text-gray-400">
-            A quick look at our leadership, core team, and rising talent.
-          </p>
-          <Link
-            href="/about"
-            className="mt-9 inline-block rounded-full border border-emerald-400 px-7 py-4 text-sm font-semibold text-emerald-400 transition hover:bg-emerald-400 hover:text-black"
-          >
-            Meet the SynthBit team →
-          </Link>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="px-6 py-28 text-center">
-        <p className="text-xs font-bold tracking-[0.3em] text-emerald-400">
-          THE NEXT STEP STARTS HERE
-        </p>
-        <h2 className="mt-6 text-5xl font-black sm:text-7xl md:text-8xl">
-          READY TO
-          <br />
-          <span className="bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent">
-            EVOLVE?
-          </span>
-        </h2>
-        <p className="mx-auto mt-7 max-w-lg leading-7 text-gray-400">
-          Don&apos;t let legacy systems hold you back. Let&apos;s build something
-          extraordinary together.
-        </p>
-        <Link
-          href="/contact"
-          className="mt-10 inline-block rounded-full bg-emerald-500 px-9 py-4 text-sm font-bold text-black transition hover:bg-emerald-400"
-        >
-          Contact Our Team ↗
-        </Link>
+      <section className="px-6 py-28">
+        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-[#0a6847] md:grid-cols-12">
+          <div className="flex flex-col justify-center p-8 md:col-span-5 md:p-16">
+            <h2 className="text-4xl font-black uppercase leading-[1.05] tracking-tight text-white sm:text-5xl">
+              READY TO
+              <br />
+              EVOLVE?
+            </h2>
+            <p className="mt-6 max-w-md text-sm leading-7 text-emerald-50/90 sm:text-base">
+              Don&apos;t let legacy systems hold you back. Let&apos;s build
+              something extraordinary together.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-emerald-50"
+              >
+                <span>Contact Our Team</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Image Slot (add your image src in public/images/...) */}
+          <div className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden bg-[#12161f] md:col-span-7 md:aspect-auto md:min-h-[420px]">
+            <Image
+              src="/images/cta.jpg"
+              alt="Team collaborating around laptops"
+              fill
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
       </section>
 
       {/* FOOTER */}
