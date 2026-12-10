@@ -2,7 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import OurExpertise from "../home/OurExpertise";
 import TestimonialItem from "../components/TestimonialItem";
-import TypewriterWord from "../components/TypeWriterWord"
+import TypewriterWord from "../components/TypeWriterWord";
+import { Footer } from "../home/Footer";
+
 const partners = [
   "BHATTRAI FURNITURE",
   "GRACE CONSULTANCY",
@@ -66,8 +68,8 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-5xl">
           <h1 className="text-5xl font-black uppercase leading-[1.02] tracking-tight sm:text-7xl md:text-8xl">
             <span className="inline-flex items-center justify-center text-white">
-              WE CREATE
-              <span className="ml-1 inline-block h-[0.95em] w-[3px] animate-pulse bg-emerald-400" />
+              WE&nbsp;
+              <TypewriterWord words={["CREATE", "SHAPE", "BUILD"]} />
             </span>
             <br />
             <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-500 bg-clip-text text-transparent">
@@ -206,42 +208,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-[#04060b] px-6 py-12">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row">
-          <div>
-            <Link href="/" className="text-2xl font-black tracking-wider">
-              SYNTH<span className="text-emerald-400">B</span>IT
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-gray-500">
-              Building high-performance software, secure infrastructure,
-              and digital systems for ambitious businesses.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-bold">Explore</h3>
-            <div className="mt-4 flex flex-col gap-3 text-sm text-gray-400">
-              <Link href="/about">About Us</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/training">Training</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/careers">Careers</Link>
-              <Link href="/contact">Contact</Link>
-            </div>
-          </div>
-          <div>
-            <h3 className="font-bold">Contact</h3>
-            <p className="mt-4 text-sm text-gray-400">
-              Butwal-06, Amarpath, Rupandehi
-            </p>
-            <p className="mt-3 text-sm text-gray-400">+977 9857086391</p>
-            <p className="mt-3 text-sm text-gray-400">synthbitgroup@gmail.com</p>
-          </div>
-        </div>
-        <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-sm text-gray-600">
-          &copy; {new Date().getFullYear()} SynthBit Group Pvt. Ltd. All rights reserved.
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

@@ -1,47 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-const WORDS = ["CREATE", "SHAPE", "BUILD"];
+interface TypewriterWordProps {
+  words?: string[];
+  typingSpeed?: number;
+  deletingSpeed?: number;
+  pauseDuration?: number;
+}
 
-export default function TypewriterWord() {
+export default function TypewriterWord({
+  words = ["CREATE", "SHAPE", "BUILD"],
+  typingSpeed = 110,
+  deletingSpeed = 65,
+  pauseDuration = 1800,
+}: TypewriterWordProps) {
   const [wordIndex, setWordIndex] = useState(0);
-  const [text, setText] = useState("CREATE");
+  const [text, setText] = useState(words[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentWord = WORDS[wordIndex];
+    const currentWord = words[wordIndex];
 
-    let delay = isDeleting ? 75 : 130;
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (text.length < currentWord.length) {
+            setText(currentWord.slice(0, text.length + 1));
+          } else {
+            setTimeout(() => setIsDeleting(true), pauseDuration);
+          }
+        } else {
+          if (text.length > 0) {
+            setText(currentWord.slice(0, text.length - 1));
+          } else {
+            setIsDeleting(false);
+            setWordIndex((prev) => (prev + 1) % words.length);
+          }
+        }
+      },
+      isDeleting ? deletingSpeed : typingSpeed
+    );
 
-    if (!isDeleting && text === currentWord) {
-      delay = 1400;
-    } else if (isDeleting && text === "") {
-      delay = 300;
-    }
-
-    const timer = setTimeout(() => {
-      if (!isDeleting && text !== currentWord) {
-        setText(currentWord.slice(0, text.length + 1));
-      } else if (!isDeleting && text === currentWord) {
-        setIsDeleting(true);
-      } else if (isDeleting && text !== "") {
-        setText(currentWord.slice(0, text.length - 1));
-      } else {
-        setIsDeleting(false);
-        setWordIndex((prev) => (prev + 1) % WORDS.length);
-      }
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, wordIndex]);
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration]);
 
   return (
     <span className="inline-flex items-center">
       <span>{text}</span>
       <span
         aria-hidden="true"
-        className="ml-1 inline-block h-[0.9em] w-[3px] animate-pulse bg-emerald-400"
+        className="ml-1.5 inline-block h-[0.95em] w-[3px] animate-pulse bg-emerald-400"
       />
     </span>
   );
